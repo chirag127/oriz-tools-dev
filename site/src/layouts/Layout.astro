@@ -1,0 +1,28 @@
+---
+import '../styles/global.css'
+import Base from '@chirag127/oriz-shell/BaseLayout.astro'
+import Footer from '@chirag127/oriz-shell/Footer.astro'
+import Header from '@chirag127/oriz-shell/Header.astro'
+import { TOOLS, toolHref, BASE } from '../lib/tools'
+
+interface Props {
+  title: string
+  description: string
+  jsonLd?: Record<string, unknown>[]
+  breadcrumbs?: { label: string; href: string }[]
+}
+const { title, description, jsonLd = [], breadcrumbs = [] } = Astro.props
+const tools = TOOLS.map((t) => ({ label: t.name, href: toolHref(t.id) }))
+const nav = [
+  { label: 'All tools', href: '/tools/' },
+  { label: 'Dev tools', href: BASE },
+]
+---
+<Base title={title} description={description} siteName="ORIZ Dev Tools" siteUrl="https://oriz.in" jsonLd={jsonLd} breadcrumbs={breadcrumbs}>
+  <Fragment slot="head">
+    <link rel="icon" href={`${BASE}favicon.svg`} type="image/svg+xml" />
+  </Fragment>
+  <Header slot="header" name="ORIZ Dev Tools" homeHref={BASE} section="Dev tools" nav={nav} tools={tools} />
+  <slot />
+  <Footer slot="footer" name="ORIZ Dev Tools" blurb="Free developer tools that run in your browser. Nothing is uploaded." sectionTitle="Dev tools" links={nav} toolsTitle="Tools" tools={tools} credit="Open source under the MIT license." />
+</Base>

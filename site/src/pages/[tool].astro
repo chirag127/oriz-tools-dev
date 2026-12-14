@@ -1,0 +1,54 @@
+---
+import ToolPage from '@chirag127/oriz-shell/ToolPage.astro'
+import Layout from '../layouts/Layout.astro'
+import Json from '../islands/Json'
+import Regex from '../islands/Regex'
+import Jwt from '../islands/Jwt'
+import Base64 from '../islands/Base64'
+import UrlEncode from '../islands/UrlEncode'
+import Cron from '../islands/Cron'
+import Sql from '../islands/Sql'
+import Subnet from '../islands/Subnet'
+import Diff from '../islands/Diff'
+import Diagram from '../islands/Diagram'
+import Timestamp from '../islands/Timestamp'
+import Uuid from '../islands/Uuid'
+import { TOOLS, getTool, toolHref } from '../lib/tools'
+
+export function getStaticPaths() {
+  return TOOLS.map((t) => ({ params: { tool: t.id } }))
+}
+const { tool } = Astro.params
+const t = getTool(tool as string)
+const related = t.related.map((id) => getTool(id)).map((r) => ({ name: r.name, tagline: r.tagline, href: toolHref(r.id) }))
+const appLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: t.name,
+  description: t.description,
+  applicationCategory: 'DeveloperApplication',
+  operatingSystem: 'Any',
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+}
+---
+<Layout
+  title={`${t.name} | Free online tool | ORIZ`}
+  description={t.description}
+  jsonLd={[appLd]}
+  breadcrumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Dev', href: '/tools/dev/' }, { label: t.name, href: toolHref(t.id) }]}
+>
+  <ToolPage name={t.name} tagline={t.tagline} steps={t.steps} faqs={t.faqs} related={related}>
+    {t.id === 'json' && <Json client:load />}
+    {t.id === 'regex' && <Regex client:load />}
+    {t.id === 'jwt' && <Jwt client:load />}
+    {t.id === 'base64' && <Base64 client:load />}
+    {t.id === 'url-encode' && <UrlEncode client:load />}
+    {t.id === 'cron' && <Cron client:load />}
+    {t.id === 'sql' && <Sql client:load />}
+    {t.id === 'subnet' && <Subnet client:load />}
+    {t.id === 'diff' && <Diff client:load />}
+    {t.id === 'diagram' && <Diagram client:load />}
+    {t.id === 'timestamp' && <Timestamp client:load />}
+    {t.id === 'uuid' && <Uuid client:load />}
+  </ToolPage>
+</Layout>

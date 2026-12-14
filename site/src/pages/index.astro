@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro'
+import { TOOLS, toolHref } from '../lib/tools'
+---
+<Layout
+  title="Free developer tools | ORIZ"
+  description="Free online developer tools: JSON formatter, regex tester, JWT decoder, Base64, URL encoder, cron, SQL, subnet, diff, Mermaid, timestamp and UUID. All run in your browser."
+  breadcrumbs={[{ label: 'Tools', href: '/tools/' }, { label: 'Dev', href: '/tools/dev/' }]}
+>
+  <div class="space-y-2">
+    <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">Developer tools</h1>
+    <p class="text-lg text-muted-foreground">Twelve free tools for everyday coding work. They run in your browser and nothing is uploaded.</p>
+  </div>
+  <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {TOOLS.map((t) => (
+      <li>
+        <a href={toolHref(t.id)} class="flex h-full flex-col gap-1 rounded-lg border p-4 transition-colors hover:bg-muted">
+          <span class="font-semibold">{t.name}</span>
+          <span class="text-sm text-muted-foreground">{t.tagline}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</Layout>

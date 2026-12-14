@@ -1,0 +1,10 @@
+node_modules/
+dist/
+out/
+.astro/
+.wrangler/
+*.log
+.DS_Store
+.env
+.env.*
+!.env.example
