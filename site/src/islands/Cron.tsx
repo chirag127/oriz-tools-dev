@@ -1,5 +1,5 @@
 import { Button } from '@chirag127/oriz-shell/ui/button'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { describeCron, nextRuns } from '../lib/cron'
 import { CopyButton, ErrorNote, Field, Row, inputClass } from './common'
 
@@ -14,13 +14,15 @@ const PRESETS: [string, string][] = [
 
 export default function Cron() {
   const [expr, setExpr] = useState('*/15 9-17 * * mon-fri')
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
   const res = useMemo(() => {
     try {
-      return { text: describeCron(expr), runs: nextRuns(expr, 5), err: null as string | null }
+      return { text: describeCron(expr), runs: mounted ? nextRuns(expr, 5) : [], err: null as string | null }
     } catch (e) {
       return { text: '', runs: [] as Date[], err: (e as Error).message }
     }
-  }, [expr])
+  }, [expr, mounted])
   return (
     <div className="space-y-4">
       <Field label="Cron expression (minute hour day-of-month month day-of-week)">
@@ -37,7 +39,7 @@ export default function Cron() {
           <div>
             <h3 className="mb-1 text-sm font-medium text-muted-foreground">Next runs (your local time)</h3>
             <ul className="space-y-1 font-mono text-sm">{res.runs.map((d) => <li key={d.getTime()}>{d.toLocaleString()}</li>)}</ul>
-            {res.runs.length === 0 && <p className="text-sm text-muted-foreground">No run in the next five years.</p>}
+            {mounted && res.runs.length === 0 && <p className="text-sm text-muted-foreground">No run in the next five years.</p>}
           </div>
         </>
       )}

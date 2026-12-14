@@ -1,11 +1,13 @@
 import { Button } from '@chirag127/oriz-shell/ui/button'
-import { useMemo, useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { formatTime, parseTimeInput } from '../lib/timestamp'
 import { CopyButton, ErrorNote, Field, Row, inputClass } from './common'
 
 export default function Timestamp() {
-  const [input, setInput] = useState(String(Math.floor(Date.now() / 1000)))
+  const [input, setInput] = useState('')
+  useEffect(() => setInput(String(Math.floor(Date.now() / 1000))), [])
   const res = useMemo(() => {
+    if (!input) return { f: null, err: null as string | null }
     try {
       return { f: formatTime(parseTimeInput(input)), err: null as string | null }
     } catch (e) {
