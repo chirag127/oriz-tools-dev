@@ -20,4 +20,4 @@ pnpm build
 
 The kit packages resolve from `oriz-site/subs/oriz-kit` through `file:` paths, so build from the full `oriz-site` checkout.
 
-License: MIT.
+License: AGPL-3.0-or-later.
