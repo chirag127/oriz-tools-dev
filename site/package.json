@@ -15,8 +15,8 @@
   "dependencies": {
     "@astrojs/react": "^7.1.2",
     "@astrojs/sitemap": "^3.7.4",
-    "@chirag127/oriz-design": "file:../../../../../subs/oriz-kit/packages/oriz-design",
-    "@chirag127/oriz-shell": "file:../../../../../subs/oriz-kit/packages/oriz-shell",
+    "@chirag127/oriz-design": "file:../../../../../subs/oriz-misc/subs/oriz-kit/packages/oriz-design",
+    "@chirag127/oriz-shell": "file:../../../../../subs/oriz-misc/subs/oriz-kit/packages/oriz-shell",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.5.1",
     "lucide-react": "^1.90.0",

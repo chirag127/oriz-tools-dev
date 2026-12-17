@@ -18,6 +18,6 @@ pnpm test
 pnpm build
 ```
 
-The kit packages resolve from `oriz-site/subs/oriz-kit` through `file:` paths, so build from the full `oriz-site` checkout.
+The kit packages resolve from `oriz-site/subs/oriz-misc/subs/oriz-kit` through `file:` paths, so build from the full `oriz-site` checkout.
 
 License: AGPL-3.0-or-later.
